@@ -36,9 +36,12 @@ jobs:
       - name: Build release APK
         run: gradle --no-daemon clean :app:assembleRelease
 
+      - name: Show generated APKs
+        run: find app/build/outputs -type f -name '*.apk' -print
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: PocketCodec-release-apk
-          path: app/build/outputs/apk/release/app-release.apk
+          path: app/build/outputs/**/*.apk
           if-no-files-found: error
