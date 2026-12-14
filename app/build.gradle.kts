@@ -20,6 +20,9 @@ android {
 
     buildTypes {
         release {
+            // Use Android's standard debug key so this release APK is installable
+            // for testing. Replace with a private release key before public distribution.
+            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
